@@ -1,0 +1,81 @@
+<div class="mb-3">
+    <?= myhtml::enlace("alumnos", "Volver", ["class" => "btn btn-primary"]) ?>
+</div>
+<br>
+<form action="" method="post" enctype="multipart/form-data">
+    <div>
+        <label>Imagenes:</label>
+        <label for="image">Selecciona una imagen (jpg):</label><br>
+        <input type="file" id="foto" name="image" accept="image/*" required><br><br>
+    </div>
+    <br>
+    <div>
+        <label>Número de control:</label>
+        <input type="text" name="alumno[numero_control]" value="<?= $alumno->numero_control ?>">
+    </div>
+    <br>
+    <div>
+        <label>Nombre:</label>
+        <input type="text" name="alumno[nombre]" value="<?= $alumno->nombre ?>">
+    </div>
+    <br>
+    <div>
+        <label>Apellido paterno:</label>
+        <input type="text" name="alumno[apellido_paterno]" value="<?= $alumno->apellido_paterno ?>">
+    </div>
+    <br>
+    <div>
+        <label>Apellido materno:</label>
+        <input type="text" name="alumno[apellido_materno]" value="<?= $alumno->apellido_materno ?>">
+    </div>
+    <br>
+    <div>
+        <label>Fecha de nacimiento:</label>
+        <input type="date" name="alumno[fecha_nacimiento]" value="<?= $alumno->fecha_nacimiento ?>">
+    </div>
+    <br>
+    <div>
+        <label>Correo:</label>
+        <input type="email" name="alumno[correo]" value="<?= $alumno->correo ?>">
+    </div>
+    <br>
+    <div>
+        <label>Teléfono:</label>
+        <input type="text" name="alumno[telefono]" value="<?= $alumno->telefono ?>">
+    </div>
+    <br>
+    <div>
+        <label>Semestre:</label>
+        <input type="number" name="alumno[semestre]" value="<?= $alumno->semestre ?>">
+    </div>
+    <br>
+    <div>
+        <label>Fecha de ingreso:</label>
+        <input type="date" name="alumno[fecha_ingreso]" value="<?= $alumno->fecha_ingreso ?>">
+    </div>
+    <br>
+    <div>
+        <label>Carrera:</label>
+        <label class="form-label">Carrera</label>
+        <select name="alumno[carrera_id]"   id="alumno_carrera_id">
+            <option value="">Selecciona una carrera</option>
+            <?php foreach ($carreras as $c): ?>
+                <option value="<?= $c->id ?>"
+                    <?= $alumno->carrera_id == $c->id ? 'selected' : '' ?>>
+                    <?= htmlspecialchars($c->nombre) ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+    <br>
+    <div>
+        <label>Estatus:</label>
+        <select name="alumno[estatus]">
+            <option value="Activo" <?= $alumno->estatus == 'Activo' ? 'selected' : '' ?>>Activo</option>
+            <option value="Baja" <?= $alumno->estatus == 'Baja' ? 'selected' : '' ?>>Baja</option>
+            <option value="Egresado" <?= $alumno->estatus == 'Egresado' ? 'selected' : '' ?>>Egresado</option>
+        </select>
+    </div>
+    <br>
+    <?= Myform::btn_aceptar("Guardar") ?>
+</form>

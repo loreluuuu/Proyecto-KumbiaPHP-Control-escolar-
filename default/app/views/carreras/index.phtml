@@ -1,0 +1,29 @@
+<h1><?= $titulo ?? 'Listado de carreras' ?></h1>
+
+<div class="mb-3">
+    <?= Myhtml::enlace(action: "carreras/crear", text: "Nueva carrera", attrs: ["class" => "btn btn-primary"]) ?>
+</div>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>Acciones</th>
+        <th>Clave</th>
+        <th>Nombre</th>
+        <th>Activo</th>
+    </tr>
+    </thead>
+    <tbody>
+    <?php foreach ($carreras as $c): ?>
+        <tr>
+            <td>
+                <?= Myhtml::enlace(action: "carreras/ver/{$c->id}", text: "Ver", attrs: ["class" => "btn btn-info btn-sm"]) ?>
+                <?= Myhtml::enlace(action: "carreras/editar/{$c->id}", text: "Editar", attrs: ["class" => "btn btn-info btn-sm"]) ?>
+            </td>
+            <td><?= $c->clave ?? $c->id ?></td>
+            <td><?= $c->nombre ?></td>
+            <td><?= $c->estatus ?? ($c->activo ?? '') ?></td>
+        </tr>
+    <?php endforeach; ?>
+    </tbody>
+</table>

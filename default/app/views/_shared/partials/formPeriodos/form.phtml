@@ -1,0 +1,44 @@
+<div class="mb-3">
+    <?= myhtml::enlace("periodos", "Volver", ["class" => "btn btn-primary"]) ?>
+</div>
+<br>
+<form action="" method="post">
+    <div>
+        <label>Clave:</label>
+        <input type="text" name="periodo[clave]" value="<?= $periodo->clave ?>">
+    </div>
+    <br>
+    <div>
+        <label>Nombre:</label>
+        <input type="text" name="periodo[nombre]" value="<?= $periodo->nombre ?>">
+    </div>
+    <br>
+    <div>
+        <label>Fecha de inicio:</label>
+        <input type="date" name="periodo[fecha_inicio]" value="<?= $periodo->fecha_inicio ?>">
+    </div>
+    <br>
+    <div>
+        <label>Fecha final:</label>
+        <input type="date" name="periodo[fecha_fin]" value= "<?= $periodo->fecha_fin ?>">
+    </div>
+    <br>
+    <div>
+        <label>Inicio inscripciones:</label>
+        <input type="date" name="periodo[inicio_inscripciones]" value="<?= $periodo->inicio_inscripciones ?>">
+    </div>
+    <br>
+    <div>
+        <label>Fin inscripciones</label>
+        <input type="date" name="periodo[fin_inscripciones]" value="<?= $periodo->fin_inscripciones ?>">
+    </div>
+    <br>
+    <div>
+        <label>Activo:</label>
+        <input type="hidden" name="periodo[activo]" value="0">
+        <input type="checkbox" name="periodo[activo]" value="1"
+                <?= $periodo->activo ? 'checked' : '' ?>>
+    </div>
+    <br>
+    <?= Myform::btn_aceptar("Guardar") ?>
+</form>

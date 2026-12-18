@@ -1,0 +1,35 @@
+<h1><?= $titulo ?></h1>
+
+<div class="mb-3">
+    <?= Myhtml::enlace("grupos/crear", "Nuevo grupo", ["class" => "btn btn-primary"]) ?>
+</div>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>Actions</th>
+        <th>Clave</th>
+        <th>Cupo</th>
+        <th>Turno</th>
+        <th>Periodo</th>
+        <th>Activo</th>
+    </tr>
+    </thead>
+    <tbody>
+    <?php foreach ($grupos as $g): ?>
+        <tr>
+            <td><?= Myhtml::enlace("grupos/ver/{$g->id}", "Ver", ["class" => "btn btn-sm btn-info"]) ?></td>
+            <td><?= $g->clave ?></td>
+            <td><?= $g->cupo ?></td>
+            <td><?= $g->turno ?></td>
+            <td>
+                <?php foreach ($periodos as $p): ?>
+                    <?php if ($g->periodo_id == $p->id): ?>
+                        <?= htmlspecialchars($p->nombre) ?>
+                    <?php endif; ?>
+                <?php endforeach; ?></td>
+            <td><?= $g->activo ?></td>
+        </tr>
+    <?php endforeach; ?>
+    </tbody>
+</table>

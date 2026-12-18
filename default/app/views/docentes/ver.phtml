@@ -1,0 +1,33 @@
+<div class="col-md-4">
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+        <div class="card-body">
+            <ul class="list-unstyled mb-4">
+
+                <?php View::partial('formFicha/form', null, [
+                        'docente' => $docente,
+                        'departamento' => $departamento,
+                        'foto' => '',
+                        'nombre' => $docente->nombre,
+                        'apellido_paterno' => $docente->apellido_paterno,
+                        'apellido_materno' => $docente->apellido_materno,
+                        'Identificador' => 'Número de empleado',
+                        'clave' => $docente->numero_empleado
+                ]) ?>
+
+                <!--<li><strong>Numero de empleado: </strong><?=$docente->numero_empleado ?></li>-->
+                <!--<li><strong>Nombre: </strong><?=$docente->nombre ?> <?= $docente->apellido_paterno ?> <?= $docente->apellido_materno ?></li>-->
+                <li><strong>Fecha de nacimiento: </strong><?=$docente->fecha_nacimiento ?></li>
+                <li><strong>Correo: </strong><?=$docente->correo ?></li>
+                <li><strong>Teléfono: </strong><?=$docente->telefono ?></li>
+                <li><strong>Grado académico: </strong><?=$docente->grado_academico ?></li>
+                <li><strong>Departamento: </strong><?=$departamento->nombre ?></li>
+                <li><strong>Activo: </strong><?= $docente->activo ? 'Sí' : 'No' ?></li>
+            </ul>
+            <div class="d-flex gap-2 flex-wrap">
+                <?= Myhtml::enlace("docentes/editar/{$docente->id}", "✏️ Edit", ["class" => "btn btn-warning rounded-pill px-3"]) ?>
+                <?= Myhtml::enlace("docentes", "Volver", ["class" => "btn btn-outline-secondary rounded-pill px-3"]) ?>
+            </div>
+        </div>
+
+    </div>
+</div>

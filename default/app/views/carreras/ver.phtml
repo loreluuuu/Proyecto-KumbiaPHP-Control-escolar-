@@ -1,0 +1,22 @@
+<div class="col-md-4">
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+
+        <div class="card-body">
+            <ul class="list-unstyled mb-4">
+                <li><strong>Clave:</strong> <?= $carrera->clave ?></li>
+                <li><strong>Nombre:</strong> <?= $carrera->nombre ?></li>
+                <li><strong>Abreviatura:</strong> <?= $carrera->abreviatura ?></li>
+                <li><strong>Descripción:</strong> <?= $carrera->descripcion ?></li>
+                <li><strong>Duracion:</strong> <?= $carrera->duracion ?></li>
+                <li><strong>Creditos:</strong> <?= $carrera->creditos ?></li>
+                <li><strong>Activo:</strong><?= $carrera->activa ? 'Sí' : 'No' ?></strong></li>
+            </ul>
+
+            <div class="d-flex gap-2 flex-wrap">
+                <?= Myhtml::enlace("carreras/editar/$carrera->id", "✏️ Edit", ["class" => "btn btn-warning rounded-pill px-3"]) ?>
+                <?= Myhtml::enlace("carreras", "⬅️ Volver", ["class" => "btn btn-outline-secondary rounded-pill px-3"]) ?>
+            </div>
+        </div>
+
+    </div>
+</div>

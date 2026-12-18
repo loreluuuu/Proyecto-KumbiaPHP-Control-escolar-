@@ -1,0 +1,7 @@
+<div>
+    <?php if (!empty($foto)): ?>
+        <img src="<?= PUBLIC_PATH . ltrim($foto, '/') ?>" width="150" alt="<?= $nombre ?? '' ?>">
+    <?php endif; ?>
+    <h1><?= trim(($nombre ?? '') . ' ' . ($apellido_paterno ?? '') . ' ' . ($apellido_materno ?? '')) ?></h1>
+    <strong>Identificador:</strong> <?= $clave ?? '' ?>
+</div>

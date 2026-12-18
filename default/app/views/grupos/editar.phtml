@@ -1,0 +1,3 @@
+<h1>Grupo: <?= $grupo->clave ?></h1>
+
+<?php View::partial('formGrupos/form', null, ['grupo' => $grupo, 'materias' => $materias, 'docentes' => $docentes, 'periodos' => $periodos, 'aulas' => $aulas]) ?>

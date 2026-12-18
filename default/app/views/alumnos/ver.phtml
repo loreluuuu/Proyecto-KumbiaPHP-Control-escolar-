@@ -1,0 +1,26 @@
+<?php $fotoAlumno = "imagenes/alum{$alumno->id}.jpg"; ?>
+<div class="col-md-4">
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+
+        <div class="card-body">
+            <ul class="list-unstyled mb-4">
+
+                <?php View::partial('formFicha/form', null, ['alumno' => $alumno, 'carreras' => $carrera, 'foto' => $fotoAlumno, 'nombre' => $alumno->nombre, 'apellido_materno' => $alumno->apellido_materno, 'apellido_paterno' => $alumno->apellido_paterno, 'Identificador' => 'Número de control', 'clave' => $alumno->numero_control]) ?>
+
+                <li><strong>Fecha de nacimiento: </strong><?= $alumno->fecha_nacimiento ?></li>
+                <li><strong>Correo: </strong><?= $alumno->correo ?></li>
+                <li><strong>Teléfono: </strong><?= $alumno->telefono ?></li>
+                <li><strong>Semestre: </strong><?= $alumno->semestre ?></li>
+                <li><strong>Fecha de ingreso: </strong><?= $alumno->fecha_ingreso ?></li>
+                <li><strong>Carrera: </strong><?= $carrera->nombre ?></li>
+                <li><strong>Estatus: </strong><?= $alumno->estatus ?></li>
+            </ul>
+
+            <div class="d-flex gap-2 flex-wrap">
+                <?= myhtml::enlace("alumnos/editar/{$alumno->id}", "✏️ Editar", ["class" => "btn btn-warning rounded-pill px-3"]) ?>
+                <?= myhtml::enlace("alumnos", " Volver", ["class" => "btn btn-outline-secondary rounded-pill px-3"]) ?>
+            </div>
+        </div>
+
+    </div>
+</div>

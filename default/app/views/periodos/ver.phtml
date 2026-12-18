@@ -1,0 +1,22 @@
+<div class="col-md-4">
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+
+        <div class="card-body">
+            <ul class="list-unstyled mb-4">
+                <li><strong>Clave:</strong> <?= $periodo->clave ?></li>
+                <li><strong>Nombre:</strong> <?= $periodo->nombre ?></li>
+                <li><strong>Fecha de inicio:</strong> <?= $periodo->fecha_inicio ?></li>
+                <li><strong>Fecha final:</strong> <?= $periodo->fecha_fin ?></li>
+                <li><strong>Inicio de inscripciones:</strong> <?= $periodo->inicio_inscripciones ?></li>
+                <li><strong>Fin de inscripciones:</strong> <?= $periodo->fin_inscripciones ?></li>
+                <li><strong>Activo:</strong> <?= $periodo->activo ? 'Sí' : 'No' ?></li>
+            </ul>
+
+            <div class="d-flex gap-2 flex-wrap">
+                <?= Myhtml::enlace("periodos/editar/{$periodo->id}", "✏️ Edit", ["class" => "btn btn-warning rounded-pill px-3"]) ?>
+                <?= Myhtml::enlace("periodos", "Volver", ["class" => "btn btn-outline-secondary rounded-pill px-3"]) ?>
+            </div>
+        </div>
+
+    </div>
+</div>

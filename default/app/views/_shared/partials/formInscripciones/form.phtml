@@ -1,0 +1,69 @@
+<div class="mb-3">
+    <?= myhtml::enlace("inscripciones", "Volver", ["class" => "btn btn-primary"]) ?>
+</div>
+<br>
+<form action="" method="post">
+    <div>
+        <label>Folio:</label>
+        <input type="text" name="inscripcion[folio]" value="<?= $inscripcion->folio ?>">
+    </div>
+    <br>
+    <div>
+        <label>Fecha de inscripción:</label>
+        <input type="date" name="inscripcion[fecha_inscripcion]" value="<?= $inscripcion->fecha_inscripcion ?>">
+    </div>
+    <br>
+    <div>
+        <label>Alumno:</label>
+        <select name="inscripcion[alumno_id]">
+            <option value="">Selecciona un alumno</option>
+            <?php foreach ($alumnos as $a): ?>
+                <option value="<?= $a->id ?>"
+                        <?= $inscripcion->alumno_id == $a->id ? 'selected' : '' ?>>
+                    <?= htmlspecialchars($a->nombre) ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+    <br>
+    <div>
+        <label>Grupo:</label>
+        <select name="inscripcion[grupo_id]">
+            <option value="">Selecciona un grupo</option>
+            <?php foreach ($grupos as $g): ?>
+                <option value="<?= $g->id ?>"
+                        <?= $inscripcion->grupo_id == $g->id ? 'selected' : '' ?>>
+                    <?= htmlspecialchars($g->clave) ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+    <br>
+    <div>
+        <label>Tipo de curso:</label>
+        <select name="inscripcion[tipo_curso]">
+            <option value="Ordinario" <?= $inscripcion->tipo_curso == 'Ordinario' ? 'selected' : '' ?>>Ordinario</option>
+            <option value="Repetición" <?= $inscripcion->tipo_curso == 'Repetición' ? 'selected' : '' ?>>Repetición</option>
+        </select>
+    </div>
+    <br>
+    <div>
+        <label>Estatus:</label>
+        <select name="inscripcion[estatus]">
+            <option value="Inscrito" <?= $inscripcion->estatus == 'Inscrito' ? 'selected' : '' ?>>Inscrito</option>
+            <option value="Baja" <?= $inscripcion->estatus == 'Baja' ? 'selected' : '' ?>>Baja</option>
+        </select>
+    </div>
+    <br>
+    <div>
+        <label>Fecha de baja:</label>
+        <input type="date" name="inscripcion[fecha_baja]" value="<?= $inscripcion->fecha_baja ?>">
+    </div>
+    <br>
+    <div>
+        <label>Observaciones:</label>
+        <input type="text" name="inscripcion[observaciones]"><?= $inscripcion->observaciones ?></textarea>
+    </div>
+    <br>
+    <?= Myform::btn_aceptar("Guardar") ?>
+</form

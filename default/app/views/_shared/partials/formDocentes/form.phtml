@@ -1,0 +1,68 @@
+<div class="mb-3">
+    <?= myhtml::enlace("alumnos", "Volver", ["class" => "btn btn-primary"]) ?>
+</div>
+<br>
+<form action="" method="post" enctype="multipart/form-data">
+    <div>
+        <label>Número de empleado:</label>
+        <input type="text" name="docente[numero_empleado]" value="<?= $docente->numero_empleado ?>">
+    </div>
+    <br>
+    <div>
+        <label>Nombre:</label>
+        <input type="text" name="docente[nombre]" value="<?= $docente->nombre ?>">
+    </div>
+    <br>
+    <div>
+        <label>Apellido paterno:</label>
+        <input type="text" name="docente[apellido_paterno]" value="<?= $docente->apellido_paterno ?>">
+    </div>
+    <br>
+    <div>
+        <label>Apellido materno:</label>
+        <input type="text" name="docente[apellido_materno]" value="<?= $docente->apellido_materno ?>">
+    </div>
+    <br>
+    <div>
+        <label>Fecha de nacimiento:</label>
+        <input type="date" name="docente[fecha_nacimiento]" value="<?= $docente->fecha_nacimiento ?>">
+    </div>
+    <br>
+    <div>
+        <label>Correo:</label>
+        <input type="email" name="docente[correo]" value="<?= $docente->correo ?>">
+    </div>
+    <br>
+    <div>
+        <label>Teléfono:</label>
+        <input type="text" name="docente[telefono]" value="<?= $docente->telefono ?>">
+    </div>
+    <br>
+    <div>
+        <label>Grado académico:</label>
+        <input type="number" name="docente[gradi_academico]" value="<?= $docente->grado_academico ?>">
+    </div>
+    <br>
+    <div>
+        <label>Departamento:</label>
+        <label class="form-label">Departamento</label>
+        <select name="docente[departamento_id]"   id="docente_departamento_id">
+            <option value="">Selecciona un departamento</option>
+            <?php foreach ($departamentos as $deps): ?>
+                <option value="<?= $deps->id ?>"
+                        <?= $docente->departamento_id == $deps->id ? 'selected' : '' ?>>
+                    <?= htmlspecialchars($deps->nombre) ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+    <br>
+    <div>
+        <label>Activo:</label>
+        <input type="hidden" name="materia[activa]" value="0">
+        <input type="checkbox" name="materia[activa]" value="1"
+                <?= $docente->activo ? 'checked' : '' ?>>
+    </div>
+    <br>
+    <?= Myform::btn_aceptar("Guardar") ?>
+</form>

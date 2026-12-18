@@ -1,0 +1,28 @@
+<h1><?= $titulo ?></h1>
+
+<div class="mb-3">
+    <?= Myhtml::enlace("materias/crear", "Nueva materia", ["class" => "btn btn-primary"]) ?>
+</div>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>Actions</th>
+        <th>Clave</th>
+        <th>Nombre</th>
+        <th>Descripcion</th>
+        <th>Activo</th>
+    </tr>
+    </thead>
+    <tbody>
+    <?php foreach ($materias as $mat): ?>
+        <tr>
+            <td><?= Myhtml::enlace("materias/ver/{$mat->id}", " Ver", ["class" => "btn btn-sm btn-info"]) ?></td>
+            <td><?= $mat->clave ?></td>
+            <td><?= $mat->nombre ?></td>
+            <td><?= $mat->descripcion ?></td>
+            <td><?= $mat->activa ? 'Sí' : 'No' ?></td>
+        </tr>
+    <?php endforeach; ?>
+    </tbody>
+</table>

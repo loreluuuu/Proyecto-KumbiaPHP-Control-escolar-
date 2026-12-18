@@ -1,0 +1,23 @@
+<div class="col-md-4">
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+        <div class="card-body">
+            <ul class="list-unstyled mb-4">
+                <li><strong>Clave: </strong><?= $grupo->clave ?></li>
+                <li><strong>Cupo: </strong><?= $grupo->cupo ?></li>
+                <li><strong>Turno: </strong><?= $grupo->turno ?></li>
+                <li><strong>Hora de inicio: </strong><?= $grupo->hora_inicio ?></li>
+                <li><strong>Hora de fin: </strong><?= $grupo->hora_fin ?></li>
+                <li><strong>Días: </strong><?= $grupo->dias ?></li>
+                <li><strong>Materia: </strong><?= $materia->nombre ?></li>
+                <li><strong>Docente: </strong><?= $docente->nombre ?> <?= $docente->apellido_paterno ?> <?= $docente->apellido_materno ?></li>
+                <li><strong>Periodo: </strong><?= $periodo->nombre ?></li>
+                <li><strong>Aula: </strong><?= $aula->nombre ?></li>
+                <li><strong>Activo: </strong><?= $grupo->activo ? 'Sí' : 'No' ?></li>
+            </ul>
+            <div class="d-flex gap-2 flex-wrap">
+                <?= Myhtml::enlace("grupos/editar/{$grupo->id}", "✏️ Edit", ["class" => "btn btn-warning rounded-pill px-3"]) ?>
+                <?= Myhtml::enlace("grupos", "Volver", ["class" => "btn btn-outline-secondary rounded-pill px-3"]) ?>
+            </div>
+        </div>
+    </div>
+</div>

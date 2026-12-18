@@ -1,0 +1,24 @@
+<div class="col-md-4">
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+
+        <div class="card-body">
+            <ul class="list-unstyled mb-4">
+                <li><strong>Clave: </strong><?= $materia->clave ?></li>
+                <li><strong>Nombre: </strong><?= $materia->nombre ?></li>
+                <li><strong>Descripción: </strong><?=$materia->descripcion ?></li>
+                <li><strong>Créditos: </strong><?= $materia->creditos ?></li>
+                <li><strong>Horas teóricas: </strong><?=$materia->horas_teoricas ?></li>
+                <li><strong>Horas prácticas: </strong><?=$materia->horas_practicas ?></li>
+                <li><strong>Semestre: </strong><?=$materia->semestre ?></li>
+                <li><strong>Carrera: </strong><?=$carrera->nombre ?></li>
+                <li><strong>Activa: </strong><?=$materia->activa ? 'Sí' : 'No' ?></li>
+            </ul>
+
+            <div class="d-flex gap-2 flex-wrap">
+                <?= Myhtml::enlace("materias/editar/{$materia->id}", "✏️ Edit", ["class" => "btn btn-warning rounded-pill px-3"]) ?>
+                <?= Myhtml::enlace("materias", "Volver", ["class" => "btn btn-outline-secondary rounded-pill px-3"]) ?>
+            </div>
+        </div>
+
+    </div>
+</div>

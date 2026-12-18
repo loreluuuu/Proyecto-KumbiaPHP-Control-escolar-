@@ -1,0 +1,23 @@
+<div class="col-md-4">
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+
+        <div class="card-body">
+            <ul class="list-unstyled mb-4">
+                <li><strong>Clave:</strong> <?= $aula->clave ?></li>
+                <li><strong>Nombre:</strong> <?= $aula->nombre ?></li>
+                <li><strong>Edificio:</strong> <?= $aula->edificio ?></li>
+                <li><strong>Capacidad:</strong> <?= $aula->capacidad ?></li>
+                <li><strong>Tipo:</strong> <?= $aula->tipo ?></li>
+                <li><strong>Proyector:</strong> <?= $aula->proyector ?></li>
+                <li><strong>Observaciones:</strong> <?= $aula->observaciones ?></li>
+                <li><strong>Activo:</strong><?= $aula->activa ? 'Sí' : 'No' ?></strong></li>
+            </ul>
+
+            <div class="d-flex gap-2 flex-wrap">
+                <?= Myhtml::enlace("aulas/editar/$aula->id", "✏️ Edit", ["class" => "btn btn-warning rounded-pill px-3"]) ?>
+                <?= Myhtml::enlace("aulas", "Volver", ["class" => "btn btn-outline-secondary rounded-pill px-3"]) ?>
+            </div>
+        </div>
+
+    </div>
+</div>

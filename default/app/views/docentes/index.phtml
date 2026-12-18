@@ -1,0 +1,30 @@
+<h1><?= $titulo ?></h1>
+
+<div class="mb-3">
+    <?= Myhtml::enlace("docentes/crear", "Nuevo docente", ["class" => "btn btn-primary"]) ?>
+</div>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>Actions</th>
+        <th>Clave</th>
+        <th>Nombre</th>
+        <th>Apellido paterno</th>
+        <th>Apellido materno</th>
+        <th>Activo</th>
+    </tr>
+    </thead>
+    <tbody>
+    <?php foreach ($docentes as $do): ?>
+        <tr>
+            <td><?= Myhtml::enlace("docentes/ver/{$do->id}", " Ver", ["class" => "btn btn-sm btn-info"]) ?></td>
+            <td><?= $do->numero_empleado ?></td>
+            <td><?= $do->nombre ?></td>
+            <td><?= $do->apellido_paterno ?></td>
+            <td><?= $do->apellido_materno ?></td>
+            <td><?= $do->activo ?></td>
+        </tr>
+    <?php endforeach; ?>
+    </tbody>
+</table>

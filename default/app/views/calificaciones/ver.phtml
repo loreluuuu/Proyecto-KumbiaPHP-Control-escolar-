@@ -1,0 +1,28 @@
+
+<div class="col-md-4">
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+        <div class="card-body">
+            <ul class="list-unstyled mb-4">
+                <li><strong>Unidad:</strong> <?= $calificacion->unidad ?></li>
+                <li><strong>Calificación:</strong> <?= $calificacion->calificacion ?></li>
+                <li><strong>Fecha de evaluación:</strong> <?= $calificacion->fecha_evaluacion ?></li>
+                <li><strong>Tipo de evaluación:</strong> <?= $calificacion->tipo_evaluacion ?></li>
+                <li><strong>Oportunidad:</strong> <?= $calificacion->oportunidad ?></li>
+                <li>
+                    <strong>Inscripción:</strong>
+                    <?php foreach ($inscripciones as $i): ?>
+                        <?php if ($calificacion->inscripcion_id == $i->id): ?>
+                            <?= $i->folio ?>
+                        <?php endif; ?>
+                    <?php endforeach; ?>
+                </li>
+            </ul>
+            <div class="d-flex gap-2 flex-wrap">
+                <?= Myhtml::enlace("calificaciones/editar/$calificacion->id", "✏️ Edit", ["class" => "btn btn-warning rounded-pill px-3"]) ?>
+
+                <?= Myhtml::enlace("calificaciones", "Volver", ["class" => "btn btn-outline-secondary rounded-pill px-3"]) ?>
+            </div>
+        </div>
+
+    </div>
+</div>

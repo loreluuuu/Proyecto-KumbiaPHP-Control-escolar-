@@ -1,0 +1,44 @@
+<div class="mb-3">
+    <?= myhtml::enlace("carreras", "Volver", ["class" => "btn btn-primary"]) ?>
+</div>
+<br>
+<form action="" method="post">
+    <div>
+        <label>Clave:</label>
+        <input type="text" name="carrera[clave]" value="<?= $carrera->clave ?>">
+    </div>
+    <br>
+    <div>
+        <label>Nombre:</label>
+        <input type="text" name="carrera[nombre]" value="<?= $carrera->nombre ?>">
+    </div>
+    <br>
+    <div>
+        <label>Abreviatura:</label>
+        <input type="text" name="carrera[abreviatura]" value="<?= $carrera->abreviatura ?>">
+    </div>
+    <br>
+    <div>
+        <label>Descripción:</label>
+        <input type="text" name="carrera[descripcion]"><?= $carrera->descripcion ?>">
+    </div>
+    <br>
+    <div>
+        <label>Duración:</label>
+        <input type="number" name="carrera[duracion]" value="<?= $carrera->duracion ?>">
+    </div>
+    <br>
+    <div>
+        <label>Créditos:</label>
+        <input type="number" name="carrera[creditos]" value="<?= $carrera->creditos ?>">
+    </div>
+    <br>
+    <div>
+        <label>Activa:</label>
+        <input type="hidden" name="carrera[activa]" value="0">
+        <input type="checkbox" name="carrera[activa]" value="1"
+            <?= $carrera->activa ? 'checked' : '' ?>>
+    </div>
+    <br>
+    <?= Myform::btn_aceptar("Guardar") ?>
+</form>

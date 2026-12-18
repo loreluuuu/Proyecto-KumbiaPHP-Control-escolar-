@@ -1,0 +1,30 @@
+<h1><?= $titulo ?></h1>
+
+<div class="mb-3">
+    <?= Myhtml::enlace("periodos/crear", "Nuevo periodo", ["class" => "btn btn-primary"]) ?>
+</div>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>Actions</th>
+        <th>Clave</th>
+        <th>Nombre</th>
+        <th>Fecha inicio</th>
+        <th>Fecha fin</th>
+        <th>Activo</th>
+    </tr>
+    </thead>
+    <tbody>
+    <?php foreach ($periodos as $p): ?>
+        <tr>
+            <td><?= Myhtml::enlace("periodos/ver/{$p->id}", " Ver", ["class" => "btn btn-sm btn-info"]) ?></td>
+            <td><?= $p->clave ?></td>
+            <td><?= $p->nombre ?></td>
+            <td><?= $p->fecha_inicio ?></td>
+            <td><?= $p->fecha_fin ?></td>
+            <td><?= $p->activo ? 'Sí' : 'No' ?></td>
+        </tr>
+    <?php endforeach; ?>
+    </tbody>
+</table>

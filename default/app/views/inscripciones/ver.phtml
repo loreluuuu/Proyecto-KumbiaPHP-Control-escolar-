@@ -1,0 +1,21 @@
+<div class="col-md-4">
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+        <div class="card-body">
+            <ul class="list-unstyled mb-4">
+                <li><strong>Folio: </strong><?= $inscripcion->folio ?></li>
+                <li><strong>Fecha de inscripción: </strong><?= $inscripcion->fecha_inscripcion ?></li>
+                <li><strong>Tipo de curso: </strong><?= $inscripcion->tipo_curso ?></li>
+                <li><strong>Estatus: </strong><?= $inscripcion->estatus ?></li>
+                <li><strong>Alumno: </strong><?= $alumno->numero_control ?> - <?= $alumno->nombre ?> <?= $alumno->apellido_paterno ?> <?= $alumno->apellido_materno ?></li>
+                <li><strong>Grupo: </strong><?= $grupo->clave ?></li>
+                <li><strong>Materia: </strong><?= $materia->nombre ?></li>
+                <li><strong>Fecha de baja: </strong><?= $inscripcion->fecha_baja ?: 'N/A' ?></li>
+                <li><strong>Observaciones: </strong><?= $inscripcion->observaciones ?: 'Sin observaciones' ?></li>
+            </ul>
+            <div class="d-flex gap-2 flex-wrap">
+                <?= Myhtml::enlace("inscripciones/editar/{$inscripcion->id}", "✏️ Edit", ["class" => "btn btn-warning rounded-pill px-3"]) ?>
+                <?= Myhtml::enlace("inscripciones", "⬅️ Volver", ["class" => "btn btn-outline-secondary rounded-pill px-3"]) ?>
+            </div>
+        </div>
+    </div>
+</div>

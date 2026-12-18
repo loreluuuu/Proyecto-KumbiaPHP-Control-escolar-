@@ -1,0 +1,51 @@
+<div class="mb-3">
+    <?= myhtml::enlace("aulas", "Volver", ["class" => "btn btn-primary"]) ?>
+</div>
+<br>
+<form action="" method="post">
+    <div>
+        <label>Clave:</label>
+        <input type="text" name="aula[clave]" value="<?= $aula->clave ?>">
+    </div>
+    <br>
+    <div>
+        <label>Nombre:</label>
+        <input type="text" name="aula[nombre]" value="<?= $aula->nombre ?>">
+    </div>
+    <br>
+    <div>
+        <label>Edificio:</label>
+        <input type="text" name="aula[edificio]" value="<?= $aula->edificio ?>">
+    </div>
+    <br>
+    <div>
+        <label>Capacidad:</label>
+        <input type="number" name="aula[capacidad]" value="<?= $aula->capacidad ?>">
+    </div>
+    <br>
+    <div>
+        <label>Tipo:</label>
+        <input type="text" name="aula[tipo]" value="<?= $aula->tipo ?>">
+    </div>
+    <br>
+    <div>
+        <label>Proyector:</label>
+        <input type="hidden" name="aula[proyector]" value="0">
+        <input type="checkbox" name="aula[proyector]" value="1"
+            <?= $aula->proyector ? 'checked' : '' ?>>
+    </div>
+    <br>
+    <div>
+        <label>Observaciones:</label>
+        <textarea name="aula[observaciones]"><?= $aula->observaciones ?></textarea>
+    </div>
+    <br>
+    <div>
+        <label>Activa:</label>
+        <input type="hidden" name="aula[activa]" value="0">
+        <input type="checkbox" name="aula[activa]" value="1"
+            <?= $aula->activa ? 'checked' : '' ?>>
+    </div>
+    <br>
+    <?= Myform::btn_aceptar("Guardar") ?>
+</form>

@@ -1,0 +1,62 @@
+<div class="mb-3">
+    <?= myhtml::enlace("materias", "Volver", ["class" => "btn btn-primary"]) ?>
+</div>
+<br>
+<form action="" method="post">
+    <div>
+        <label>Clave:</label>
+        <input type="text" name="materia[clave]" value="<?= $materia->clave ?>">
+    </div>
+    <br>
+    <div>
+        <label>Nombre:</label>
+        <input type="text" name="materia[nombre]" value="<?= $materia->nombre ?>">
+    </div>
+    <br>
+    <div>
+        <label>Descripcion:</label>
+        <input type="text" name="materia[descripcion]" value="<?= $materia->descripcion ?>">
+    </div>
+    <br>
+    <div>
+        <label>Créditos:</label>
+        <input type="number" name="materia[creditos]" value="<?= $materia->creditos ?>">
+    </div>
+    <br>
+    <div>
+        <label>Horas teóricas:</label>
+        <input type="number" name="materia[horas_teoricas]" value="<?= $materia->horas_teoricas ?>">
+    </div>
+    <br>
+    <div>
+        <label>Horas prácticas:</label>
+        <input type="number" name="materia[horas_practicas]" value="<?= $materia->horas_practicas ?>">
+    </div>
+    <br>
+    <div>
+        <label>Semestre:</label>
+        <input type="number" name="materia[semestre]" value="<?= $materia->semestre ?>">
+    </div>
+    <br>
+    <div>
+        <label class="form-label">Carrera</label>
+        <select name="materia[carrera_id]"   id="materia_carrera_id">
+            <option value="">Selecciona una carrera</option>
+            <?php foreach ($carreras as $c): ?>
+                <option value="<?= $c->id ?>"
+                        <?= $materia->carrera_id == $c->id ? 'selected' : '' ?>>
+                    <?= htmlspecialchars($c->nombre) ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+    <br>
+    <div>
+        <label>Activo:</label>
+        <input type="hidden" name="materia[activa]" value="0">
+        <input type="checkbox" name="materia[activa]" value="1"
+                <?= $materia->activa ? 'checked' : '' ?>>
+    </div>
+    <br>
+    <?= Myform::btn_aceptar("Guardar") ?>
+</form>

@@ -1,0 +1,30 @@
+<h1><?= $titulo ?></h1>
+
+<div class="mb-3">
+    <?= Myhtml::enlace("calificaciones/crear", " Nueva calificación", ["class" => "btn btn-primary"]) ?>
+</div>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>Actions</th>
+        <th>Unidad</th>
+        <th>Calificación</th>
+        <th>Fecha evaluación</th>
+        <th>Tipo evaluación</th>
+        <th>Oportunidad</th>
+    </tr>
+    </thead>
+    <tbody>
+    <?php foreach ($calificaciones as $c): ?>
+        <tr>
+            <td><?= Myhtml::enlace("calificaciones/ver/{$c->id}", " Ver", ["class" => "btn btn-sm btn-info"]) ?></td>
+            <td><?= $c->unidad ?></td>
+            <td><?= $c->calificacion ?></td>
+            <td><?= $c->fecha_evaluacion ?></td>
+            <td><?= $c->tipo_evaluacion ?></td>
+            <td><?= $c->oportunidad ?></td>
+        </tr>
+    <?php endforeach; ?>
+    </tbody>
+</table>

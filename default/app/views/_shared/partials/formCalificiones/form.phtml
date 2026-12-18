@@ -1,0 +1,61 @@
+
+<div class="mb-3">
+    <?= myhtml::enlace("calificaciones", "Volver", ["class" => "btn btn-primary"]) ?>
+</div>
+<br>
+
+<form action="" method="post">
+    <div>
+        <label>Unidad:</label>
+        <input type="number" name="calificacion[unidad]" value="<?= $calificacion->unidad ?>">
+    </div>
+    <br>
+
+    <div>
+        <label>Calificación:</label>
+        <input type="number" step="0.01" name="calificacion[calificacion]" value="<?= $calificacion->calificacion ?>">
+    </div>
+    <br>
+
+    <div>
+        <label>Fecha de evaluación:</label>
+        <input type="date" name="calificacion[fecha_evaluacion]" value="<?= $calificacion->fecha_evaluacion ?>">
+    </div>
+    <br>
+
+    <div>
+        <label>Tipo de evaluación:</label>
+        <select name="calificacion[tipo_evaluacion]">
+            <option value="Ordinaria" <?= $calificacion->tipo_evaluacion == 'Ordinaria' ? 'selected' : '' ?>>Ordinaria</option>
+        </select>
+    </div>
+    <br>
+
+    <div>
+        <label>Oportunidad:</label>
+        <input type="number" name="calificacion[oportunidad]" value="<?= $calificacion->oportunidad ?>">
+    </div>
+    <br>
+
+    <div>
+        <label>Observaciones:</label>
+        <textarea name="calificacion[observaciones]"><?= $calificacion->observaciones ?></textarea>
+    </div>
+    <br>
+
+    <div>
+        <label>Inscripción:</label>
+        <select name="calificacion[inscripcion_id]">
+            <option value="">Selecciona una inscripción</option>
+            <?php foreach ($inscripciones as $i): ?>
+                <option value="<?= $i->id ?>"
+                        <?= $calificacion->inscripcion_id == $i->id ? 'selected' : '' ?>>
+                    <?= htmlspecialchars($i->folio) ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+    <br>
+
+    <?= Myform::btn_aceptar("Guardar") ?>
+</form>

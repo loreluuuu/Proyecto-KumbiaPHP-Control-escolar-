@@ -1,0 +1,45 @@
+<div class="mb-3">
+    <?= myhtml::enlace("carreras", "<= volver", ["class" => "btn btn-primary"]) ?>
+</div>
+<br>
+<form action="" method="post">
+    <div>
+        <label>Clave:</label>
+        <input type="text" name="departamento[clave]" value="<?= $departamento->clave ?>">
+    </div>
+    <br>
+    <div>
+        <label>Nombre:</label>
+        <input type="text" name="departamento[nombre]" value="<?= $departamento->nombre ?>">
+    </div>
+    <br>
+    <div>
+        <label>Descripción:</label>
+        <input type="text" name="departamento[descripcion]" value="<?= $departamento->descripcion ?>">
+    </div>
+    <br>
+    <div>
+        <label>Ubicación:</label>
+        <input type="text" name="departamento[ubicacion]" value="<?= $departamento->ubicacion ?>">
+    </div>
+    <br>
+    <div>
+        <label>Extensión:</label>
+        <input type="text" name="departamento[extension]" value="<?= $departamento->extension ?>">
+    </div>
+    <br>
+    <div>
+        <label>Correo:</label>
+        <input type="text" name="departamento[correo]" value="<?= $departamento->correo ?>">
+    </div>
+    <br>
+    <div>
+        <label>Activo:</label>
+        <input type="hidden" name="departamento[activo]" value="0">
+        <input type="checkbox" name="departamento[activo]" value="1"
+                <?= $departamento->activo ? 'checked' : '' ?>>
+    </div>
+    <br>
+    <?= Myform::btn_aceptar("Guardar") ?>
+
+</form>

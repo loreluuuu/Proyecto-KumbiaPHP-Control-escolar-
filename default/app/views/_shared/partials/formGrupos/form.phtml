@@ -1,0 +1,96 @@
+<div class="mb-3">
+    <?= myhtml::enlace("periodos", "Volver", ["class" => "btn btn-primary"]) ?>
+</div>
+<br>
+<form action="" method="post">
+    <div>
+        <label>Clave:</label>
+        <input type="text" name="grupo[clave]" value="<?= $grupo->clave ?>">
+    </div>
+    <br>
+    <div>
+        <label>Cupo:</label>
+        <input type="number" name="grupo[cupo]" value="<?= $grupo->cupo ?>">
+    </div>
+    <br>
+    <div>
+        <label>Turno:</label>
+        <input type="text" name="grupo[turno]" value="<?= $grupo->turno ?>">
+    </div>
+    <br>
+    <div>
+        <label>Hora de inicio:</label>
+        <input type="time" name="grupo[hora_inicio]" value="<?= $grupo->hora_inicio ?>">
+    </div>
+    <br>
+    <div>
+        <label>Hora final:</label>
+        <input type="time" name="grupo[hora_fin]" value="<?= $grupo->hora_fin ?>">
+    </div>
+    <br>
+    <div>
+        <label>Días</label>
+        <input type="text" name="grupo[dias]" value="<?= $grupo->dias ?>">
+    </div>
+    <br>
+    <div>
+        <label>Materia:</label>
+        <select name="grupo[materia_id]"   id="grupo_materia_id">
+            <option value="">Selecciona una materia</option>
+            <?php foreach ($materias as $m): ?>
+                <option value="<?= $m->id ?>"
+                        <?= $grupo->materia_id == $m->id ? 'selected' : '' ?>>
+                    <?= htmlspecialchars($m->nombre) ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+    <br>
+    <div>
+        <label>Docente:</label>
+        <select name="grupo[docente_id]"   id="grupo_docente_id">
+            <option value="">Selecciona un docnete</option>
+            <?php foreach ($docentes as $d): ?>
+                <option value="<?= $d->id ?>"
+                        <?= $grupo->docente_id == $d->id ? 'selected' : '' ?>>
+                    <?= htmlspecialchars($d->nombre) ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+    <br>
+    <div>
+        <label>Periodo:</label>
+        <select name="grupo[periodo_id]"   id="grupo_periodo_id">
+            <option value="">Selecciona un periodo</option>
+            <?php foreach ($periodos as $p): ?>
+                <option value="<?= $p->id ?>"
+                        <?= $grupo->periodo_id == $p->id ? 'selected' : '' ?>>
+                    <?= htmlspecialchars($p->nombre) ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+    <br>
+    <div>
+        <label>Aula:</label>
+        <select name="grupo[aula_id]"   id="grupo_aula_id">
+            <option value="">Selecciona un aula</option>
+            <?php foreach ($aulas as $a): ?>
+                <option value="<?= $a->id ?>"
+                        <?= $grupo->aula_id == $a->id ? 'selected' : '' ?>>
+                    <?= htmlspecialchars($a->nombre) ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+    <br>
+    <div>
+        <label>Activo:</label>
+        <input type="hidden" name="grupo[activo]" value="0">
+        <input type="checkbox" name="grupo[activo]" value="1"
+                <?= $grupo->activo ? 'checked' : '' ?>>
+    </div>
+    <br>
+    <?= Myform::btn_aceptar("Guardar") ?>
+</form>
